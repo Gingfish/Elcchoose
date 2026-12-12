@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-12",
+  "source": "GB/T 10963.1-2020 第8.6条 过电流脱扣特性（B/C/D 瞬时脱扣范围示例）；示例值，投产前须按制造厂样本逐项复核",
+  "fields": [
+    { "key": "trip", "label": "脱扣曲线", "type": "string", "unit": null },
+    { "key": "min_multiple", "label": "瞬时脱扣下限", "type": "number", "unit": "×In" },
+    { "key": "max_multiple", "label": "瞬时脱扣上限", "type": "number", "unit": "×In" },
+    { "key": "note", "label": "说明", "type": "string", "unit": null }
+  ],
+  "rows": [
+    { "trip": "B", "min_multiple": 3, "max_multiple": 5, "note": "照明/阻性负载示例" },
+    { "trip": "C", "min_multiple": 5, "max_multiple": 10, "note": "一般配电示例" },
+    { "trip": "D", "min_multiple": 10, "max_multiple": 20, "note": "电机/变压器冲击负载示例" }
+  ]
+}

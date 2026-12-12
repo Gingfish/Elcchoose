@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "断路器脱扣曲线表",
+  "type": "object",
+  "required": ["version", "source", "fields", "rows"],
+  "properties": {
+    "version": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "source": { "type": "string", "minLength": 1 },
+    "fields": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/field" } },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["trip", "min_multiple", "max_multiple", "note"],
+        "properties": {
+          "trip": { "type": "string", "enum": ["B", "C", "D"] },
+          "min_multiple": { "type": "number", "exclusiveMinimum": 0 },
+          "max_multiple": { "type": "number", "exclusiveMinimum": 0 },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "field": {
+      "type": "object",
+      "required": ["key", "label", "type", "unit"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["string", "number"] },
+        "unit": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

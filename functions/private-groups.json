@@ -1,0 +1,7 @@
+{
+  "G001": { "members": ["iC65N 1P C1A", "NXB-63 1P C1", "DZ47-63 1P C1", "S250S 1P C1"] },
+  "G002": { "members": ["iC65N 3P C16A", "NXB-63 3P C16", "DZ47-63 3P C16"] },
+  "G003": { "members": ["iC65N 1P D6A", "NXB-63 1P D6", "S250S 1P D6"] },
+  "G101": { "members": ["LC1D09", "NXC-09", "VD7-09"] },
+  "G201": { "members": ["RXM2LB2BD", "NXR-2Z", "MY2NJ"] }
+}

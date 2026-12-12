@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-12",
+  "source": "GB/T 156-2017 标准电压（三相系统标称线电压，示例档）",
+  "fields": [
+    { "key": "voltage", "label": "标称线电压", "type": "number", "unit": "kV" },
+    { "key": "name", "label": "系统", "type": "string", "unit": null }
+  ],
+  "rows": [
+    { "voltage": 0.4, "name": "低压配电" },
+    { "voltage": 10, "name": "中压配电" },
+    { "voltage": 20, "name": "中压配电" },
+    { "voltage": 35, "name": "中压配电" }
+  ]
+}

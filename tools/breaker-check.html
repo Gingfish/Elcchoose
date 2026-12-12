@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>断路器整定校验（含国标依据）</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-tool">
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/">低压配电工具站</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/tools/cable-ampacity.html">电缆载流量</a>
+        <a href="/tools/transformer.html">变压器</a>
+        <a href="/tools/short-circuit.html">短路电流</a>
+        <button id="theme-toggle" class="icon-btn" type="button"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>断路器整定校验（含国标依据）</h1>
+    <p id="page-updated" class="meta"></p>
+
+    <form id="calc-form" class="calc-form">
+      <div class="field">
+        <label for="load-current">计算负荷电流 Ib（A）</label>
+        <input id="load-current" type="number" min="0" step="0.1" value="80" required>
+      </div>
+      <div class="field">
+        <label for="rated-current">断路器额定电流 In（A）</label>
+        <input id="rated-current" type="number" min="0" step="0.1" value="100" required>
+      </div>
+      <div class="field">
+        <label for="correction-factor">环境与敷设修正系数（留空为 1）</label>
+        <input id="correction-factor" type="number" min="0" step="0.01" placeholder="1.00">
+      </div>
+      <div class="field">
+        <label for="short-circuit">预期短路电流（kA）</label>
+        <input id="short-circuit" type="number" min="0" step="0.1" value="10">
+      </div>
+      <div class="field">
+        <label for="trip">脱扣曲线</label>
+        <select id="trip"></select>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" type="submit">计算</button>
+      </div>
+    </form>
+
+    <section id="result" aria-live="polite">
+      <div class="result-box">
+        <span id="summary" class="result-value">正在加载数据</span>
+      </div>
+      <div class="table-scroll">
+        <table id="result-table"></table>
+      </div>
+    </section>
+
+    <section id="basis" class="basis">
+      <h2>计算依据</h2>
+      <div class="doc-content">
+        <p>负荷适配原则：Ib ≤ In ≤ Iz；本页按修正后额定电流与计算负荷电流比较，输出负荷率。</p>
+        <p>瞬时脱扣范围依据 GB/T 10963.1-2020 第8.6条过电流脱扣特性；B/C/D 倍数取自 data/breaker_curve.json，投产前须按制造厂样本复核。</p>
+      </div>
+    </section>
+
+    <section id="notes" class="notes">
+      <h2>使用说明</h2>
+      <ol>
+        <li>短路电流可取自“短路电流估算”页的结果，单位 kA。</li>
+        <li>修正系数留空视为 1（无修正）；实际应按安装环境温度与并列敷设条件取值。</li>
+        <li>位于瞬时脱扣区间内仅表示动作值不保证，不能作为选择性配合依据。</li>
+      </ol>
+    </section>
+
+    <p class="disclaimer">结果仅供设计参考，最终选型以设备样本与现行规范为准。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span id="footer-meta">数据更新中</span>
+      <span>结果仅供设计参考，最终选型以设备样本与现行规范为准。</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/pages/breaker-check.js"></script>
+</body>
+</html>

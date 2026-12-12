@@ -1,0 +1,18 @@
+{
+  "name": "low-voltage-toolbox",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "低压配电工具站：纯静态 HTML + ES Module + JSON，无数据库、无前端框架",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "xlsx": "^0.18.5"
+  }
+}

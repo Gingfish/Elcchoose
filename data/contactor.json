@@ -1,0 +1,37 @@
+{
+  "version": "2026-12-12",
+  "category": "接触器",
+  "source": "品牌样本：施耐德 LC1D 样本 2024 第18页；正泰 NXC 样本 第9页；ABB VD7 样本 第7页。示例数据，投产前逐项复核。",
+  "source_registry": [
+    { "brand": "施耐德", "doc": "LC1D 样本 2024", "page": 18 },
+    { "brand": "正泰", "doc": "NXC 样本", "page": 9 },
+    { "brand": "ABB", "doc": "VD7 样本", "page": 7 }
+  ],
+  "fields": [
+    { "key": "brand", "label": "品牌", "type": "string", "unit": null },
+    { "key": "series", "label": "系列", "type": "string", "unit": null },
+    { "key": "model", "label": "型号", "type": "string", "unit": null },
+    { "key": "poles", "label": "主触点数", "type": "number", "unit": "P" },
+    { "key": "rated_current", "label": "约定发热电流", "type": "number", "unit": "A" },
+    { "key": "coil_voltage", "label": "线圈电压", "type": "string", "unit": null },
+    { "key": "aux_contact", "label": "辅助触点", "type": "string", "unit": null },
+    { "key": "alt_group", "label": "替代组", "type": "string", "unit": null }
+  ],
+  "rows": [
+    { "brand": "施耐德", "series": "LC1D", "model": "LC1D09", "poles": 3, "rated_current": 9, "coil_voltage": "AC 220V", "aux_contact": "1NO", "alt_group": "G101" },
+    { "brand": "正泰", "series": "NXC", "model": "NXC-09", "poles": 3, "rated_current": 9, "coil_voltage": "AC 220V", "aux_contact": "1NO", "alt_group": "G101" },
+    { "brand": "ABB", "series": "VD7", "model": "VD7-09", "poles": 3, "rated_current": 9, "coil_voltage": "AC 220V", "aux_contact": "1NO", "alt_group": "G101" },
+    { "brand": "施耐德", "series": "LC1D", "model": "LC1D18", "poles": 3, "rated_current": 18, "coil_voltage": "AC 380V", "aux_contact": "1NO+1NC", "alt_group": "" },
+    { "brand": "正泰", "series": "NXC", "model": "NXC-18", "poles": 3, "rated_current": 18, "coil_voltage": "AC 380V", "aux_contact": "1NO+1NC", "alt_group": "" },
+    { "brand": "ABB", "series": "VD7", "model": "VD7-18", "poles": 3, "rated_current": 18, "coil_voltage": "AC 380V", "aux_contact": "1NO+1NC", "alt_group": "" }
+  ],
+  "alt_groups": {
+    "G101": {
+      "desc": "9A 3P AC220V 线圈通用替代组",
+      "member_count": 3,
+      "paid": true,
+      "members_hash": "sha256:737b6130926209067548331b336917b578ebdb303f3cc974101d55c2903dc292",
+      "verified_by": "人工核对约定发热电流、线圈电压与辅助触点配置（电气设计组，2026-12-12）"
+    }
+  }
+}

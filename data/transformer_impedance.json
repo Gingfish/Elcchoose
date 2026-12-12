@@ -1,0 +1,25 @@
+{
+  "version": "2026-12-12",
+  "source": "GB/T 6451-2015 表1 10kV 配电变压器短路阻抗标注值（示例；最终以铭牌为准）",
+  "fields": [
+    { "key": "capacity", "label": "额定容量", "type": "number", "unit": "kVA" },
+    { "key": "uk_percent", "label": "短路阻抗", "type": "number", "unit": "%" },
+    { "key": "note", "label": "说明", "type": "string", "unit": null }
+  ],
+  "rows": [
+    { "capacity": 50, "uk_percent": 4, "note": "示例值" },
+    { "capacity": 100, "uk_percent": 4, "note": "示例值" },
+    { "capacity": 160, "uk_percent": 4, "note": "示例值" },
+    { "capacity": 200, "uk_percent": 4, "note": "示例值" },
+    { "capacity": 250, "uk_percent": 4, "note": "示例值" },
+    { "capacity": 315, "uk_percent": 4, "note": "示例值" },
+    { "capacity": 400, "uk_percent": 4, "note": "示例值" },
+    { "capacity": 500, "uk_percent": 4, "note": "示例值" },
+    { "capacity": 630, "uk_percent": 6, "note": "示例值" },
+    { "capacity": 800, "uk_percent": 6, "note": "示例值" },
+    { "capacity": 1000, "uk_percent": 6, "note": "示例值" },
+    { "capacity": 1250, "uk_percent": 6, "note": "示例值" },
+    { "capacity": 1600, "uk_percent": 6, "note": "示例值" },
+    { "capacity": 2000, "uk_percent": 6, "note": "示例值" }
+  ]
+}

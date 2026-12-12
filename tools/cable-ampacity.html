@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电缆载流量查询与选型（含国标依据）</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-tool">
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/">低压配电工具站</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/tools/transformer.html">变压器</a>
+        <a href="/tools/breaker-check.html">断路器</a>
+        <a href="/tools/short-circuit.html">短路电流</a>
+        <button id="theme-toggle" class="icon-btn" type="button"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>电缆载流量查询与选型</h1>
+    <p id="page-updated" class="meta"></p>
+
+    <form id="calc-form" class="calc-form">
+      <div class="field">
+        <label for="material">导体材质</label>
+        <select id="material"></select>
+      </div>
+      <div class="field">
+        <label for="method">敷设方式</label>
+        <select id="method"></select>
+      </div>
+      <div class="field">
+        <label for="cores">芯数</label>
+        <select id="cores"></select>
+      </div>
+      <div class="field">
+        <label for="section">截面（留空则按电流选型）</label>
+        <select id="section"></select>
+      </div>
+      <div class="field">
+        <label for="required-current">计算电流 Ib（A）</label>
+        <input id="required-current" type="number" min="0" step="0.1" placeholder="选填">
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" type="submit">计算</button>
+      </div>
+    </form>
+
+    <section id="result" aria-live="polite">
+      <div class="result-box">
+        <span id="summary" class="result-value">正在加载数据</span>
+      </div>
+      <div class="table-scroll">
+        <table id="result-table"></table>
+      </div>
+    </section>
+
+    <section id="basis" class="basis">
+      <h2>计算依据</h2>
+      <div class="doc-content">
+        <p>载流量取值依据 GB/T 16895.15-2002（IEC 60364-5-523）表52-C，3 芯导体、环境 30℃、导体工作温度 70℃；截面选择遵循 Iz ≥ Ib 原则。</p>
+        <p>表中数值由 data/cable_ampacity.json 提供，页面不硬编码载流量；具体工程须按实际敷设条件、环境温度与绝缘材料复核。</p>
+      </div>
+    </section>
+
+    <section id="notes" class="notes">
+      <h2>使用说明</h2>
+      <ol>
+        <li>选择材质、敷设方式与芯数后，页面立即显示该条件下的载流量表。</li>
+        <li>选择“截面”可查询对应载流量；也可留空截面并填写计算电流，反向选取最小满足截面。</li>
+        <li>两种输入同时填写时，先显示所选截面的载流量，再给出按电流选型的建议。</li>
+      </ol>
+    </section>
+
+    <p class="disclaimer">结果仅供设计参考，最终选型以设备样本与现行规范为准。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span id="footer-meta">数据更新中</span>
+      <span>结果仅供设计参考，最终选型以设备样本与现行规范为准。</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/pages/cable-ampacity.js"></script>
+</body>
+</html>

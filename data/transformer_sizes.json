@@ -1,0 +1,25 @@
+{
+  "version": "2026-12-12",
+  "source": "GB/T 6451-2015 表1 油浸式电力变压器额定容量序列（10kV 配电变压器常用档；示例）",
+  "fields": [
+    { "key": "capacity", "label": "标准容量", "type": "number", "unit": "kVA" },
+    { "key": "series", "label": "系列", "type": "string", "unit": null },
+    { "key": "note", "label": "说明", "type": "string", "unit": null }
+  ],
+  "rows": [
+    { "capacity": 50, "series": "S11", "note": "常用最小档" },
+    { "capacity": 100, "series": "S11", "note": "" },
+    { "capacity": 160, "series": "S11", "note": "" },
+    { "capacity": 200, "series": "S11", "note": "" },
+    { "capacity": 250, "series": "S11", "note": "" },
+    { "capacity": 315, "series": "S11", "note": "" },
+    { "capacity": 400, "series": "S11", "note": "" },
+    { "capacity": 500, "series": "S11", "note": "" },
+    { "capacity": 630, "series": "S11", "note": "" },
+    { "capacity": 800, "series": "S11", "note": "" },
+    { "capacity": 1000, "series": "S11", "note": "" },
+    { "capacity": 1250, "series": "S11", "note": "" },
+    { "capacity": 1600, "series": "S11", "note": "" },
+    { "capacity": 2000, "series": "S11", "note": "常用最大档" }
+  ]
+}

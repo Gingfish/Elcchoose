@@ -1,0 +1,18 @@
+{
+  "version": "2026-12-12",
+  "source": "12SDX101-2 图集 负荷计算章节（需用系数 Kd 与功率因数 cosφ 取值示例）；示例值，投产前须按设计手册与项目实际负荷复核",
+  "fields": [
+    { "key": "group", "label": "参数组", "type": "string", "unit": null },
+    { "key": "name", "label": "负荷类型", "type": "string", "unit": null },
+    { "key": "value", "label": "取值", "type": "number", "unit": null },
+    { "key": "note", "label": "说明", "type": "string", "unit": null }
+  ],
+  "rows": [
+    { "group": "kd", "name": "住宅照明", "value": 0.6, "note": "成组照明负荷需用系数示例" },
+    { "group": "kd", "name": "办公照明", "value": 0.8, "note": "成组照明负荷需用系数示例" },
+    { "group": "kd", "name": "动力设备", "value": 0.5, "note": "一般动力负荷需用系数示例" },
+    { "group": "kd", "name": "空调机组", "value": 0.7, "note": "集中空调负荷需用系数示例" },
+    { "group": "cos_phi", "name": "补偿前", "value": 0.8, "note": "自然功率因数示例" },
+    { "group": "cos_phi", "name": "补偿后", "value": 0.95, "note": "电容补偿后功率因数示例" }
+  ]
+}

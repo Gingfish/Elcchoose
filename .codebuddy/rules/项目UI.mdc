@@ -1,0 +1,184 @@
+---
+description:  这套规范可以直接作为项目的前端开发约束。  ---  # 低压配电工具站 · UI 设计规范 (UI Guidelines)  ## 1. 整体视觉基调 (Design Language) *   **风格定义**：极简、功能导向、无装饰主义（Anti-decorative）。 *   **设计目标**：消除一切视觉噪音，让用户的注意力完全集中在数据、输入框和计算结果上。 *   **参考对标**：类 `cat.codegin.top` 的暗色/亮色双模文档风格，但更偏向工具应用。 *   **核心禁令**：     *   🚫 绝对禁止使用 Emoji 字符（如 🚀🔥✅）。     *   🚫 绝对禁止使用任何 `box-shadow`（阴影）。     *   🚫 绝对禁止使用任何 `linear-gradient` / `radial-gradient`（渐变）。     *   🚫 禁止使用花哨的动画（仅保留简单的 Hover 状态变色，过渡时间统一 `150ms ease`）。  ## 2. 色彩系统 (Color Tokens) 主色调为**黑白灰**（保证信息最高对比度），**蓝色**作为唯一强调色（用于链接、选中状态、主要按钮、数据高亮）。  ### 2.1 亮色模式 (Light Mode) ```css :root {   /* 背景 */   --bg-base: #ffffff;       /* 页面主背景 */   --bg-subtle: #f8f9fa;     /* 表格斑马纹、代码块、卡片背景 */   --bg-hover: #f1f3f5;      /* 列表、表格行悬浮态 */    /* 文本 (黑白灰) */   --text-primary: #000000;  /* 标题、主要数据 */   --text-regular: #333333;  /* 正文 */   --text-muted: #868e96;    /* 次要说明、单位、日期 */    /* 边框 */   --border-color: #e9ecef;  /* 分割线、表格边框、输入框边框 */    /* 强调色 (副色) */   --color-accent: #0052cc;       /* 品牌蓝，用于主按钮、链接、选中项 */   --color-accent-hover: #0043a8; /* 悬停加深 */   --color-accent-light: #e6f0ff; /* 极浅蓝，用于选中行的背景 */ } ```  ### 2.2 暗色模式 (Dark Mode) - *参考截图风格* ```css @media (prefers-color-scheme: dark) {   :root {     /* 背景 */     --bg-base: #000000;     --bg-subtle: #111111;     --bg-hover: #1a1a1a;      /* 文本 */     --text-primary: #ffffff;     --text-regular: #cccccc;     --text-muted: #888888;      /* 边框 */     --border-color: #333333;      /* 强调色 */     --color-accent: #3399ff;     --color-accent-hover: #66b3ff;     --color-accent-light: #002244;   } } ```  ## 3. 排版与字体 (Typography) *   **中文字体**：`system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif` *   **英文字体/数字**：`"Inter", "Roboto", "Helvetica Neue", sans-serif`（数字对齐强烈建议使用等宽变体或 `font-variant-numeric: tabular-nums;` 以便在表格中对齐）。 *   **字号规范**（建议以 `rem` 为主，这里以 `px` 示意）：     *   **H1 (页面主标题)**：24px / `font-weight: 600` / `line-height: 1.2`     *   **H2 (区块标题/计算依据)**：18px / `font-weight: 600` / 上下边距 24px     *   **Body (正文/输入框)**：14px 或 16px / `line-height: 1.6`     *   **Data (表格数据)**：14px / `font-weight: 500`     *   **Meta (辅助信息/单位/免责声明)**：12px / `color: var(--text-muted)`  ## 4. 布局与圆角 (Layout & Border Radius) *   **统一圆角**：全站所有圆角统一为 **`12px`**（包括但不限于：按钮、输入框、表格外边框、卡片容器、下拉菜单）。*注：小图标如复选框可适当降至 4px 或直接方形，但主体 UI 容器必须 12px。* *   **页面宽度**：     *   内容区最大宽度：`1200px`（适合参数大表格）。     *   计算工具及表单最大宽度：`720px`（适合阅读和单向操作）。     *   页面全局水平内边距：移动端 `16px`，PC 端 `24px`。 *   **间距系统 (Spacing)**：以 `8px` 为基准。常用的间距有：`8px`, `16px`, `24px`, `32px`, `48px`。  ## 5. 核心组件规范 (Components)  ### 5.1 导航栏 (Header) *   无背景色，仅底部一根 `1px solid var(--border-color)` 细线。 *   高度约 `64px`。 *   左侧 Logo 文字（`font-weight: 600`），右侧导航链接（默认 `text-regular`，Hover 变为 `text-primary`）。 *   **必须包含暗黑/亮色切换按钮**（使用 SVG 图标）。  ### 5.2 按钮 (Buttons) *   **主按钮 (Primary)**：     *   背景：`var(--color-accent)`，文字：纯白。     *   边框：无。     *   圆角：`12px`。     *   内边距：`10px 24px`。     *   Hover：背景变为 `var(--color-accent-hover)`。 *   **次按钮/幽灵按钮 (Secondary/Ghost)**：     *   背景：透明，边框：`1px solid var(--border-color)`，文字：`var(--text-primary)`。     *   Hover：背景变为 `var(--bg-hover)`。  ### 5.3 输入框与表单 (Inputs & Forms) *   背景：`var(--bg-subtle)`。 *   边框：`1px solid var(--border-color)`。 *   圆角：`12px`。 *   内边距：`10px 16px`。 *   Focus 状态：边框变为 `var(--color-accent)`，**无发光阴影**（`outline: 1px solid var(--color-accent); outline-offset: -1px;`）。 *   标签 (Label)：位于输入框上方，字号 12px，颜色 `var(--text-muted)`，与输入框间距 `8px`。  ### 5.4 表格 (Tables) - 参数库核心 *   表格容器：边框 `1px solid var(--border-color)`，圆角 `12px`。 *   表头 (`th`)：背景 `var(--bg-subtle)`，文字 `text-muted`，字号 12px，文字左对齐，底部实线 `1px solid var(--border-color)`。 *   单元格 (`td`)：上下边框 `1px solid var(--border-color)`（最底下一行无底边框）。 *   行 Hover：背景色变为 `var(--bg-hover)`。 *   不设垂直边框（竖线），极简干净。 *   数字列（如电流、分断能力）：**必须右对齐**。  ### 5.5 图标 (Icons) *   **格式**：统一使用 **SVG**（推荐使用 Feather Icons 或 Heroicons 的纯线条风格，`stroke-width: 1.5` 或 `2`）。 *   **颜色**：继承父级文本颜色 (`currentColor`)。 *   **尺寸**：导航栏 `20px`，按钮内部 `16px`，表格内操作列 `16px`。 *   **禁止使用任何颜色的图标**（除非付费锁定标识需用蓝色或灰色）。  ### 5.6 列表与归档 (Archive List) - *对应您提供的截图* 用于博客文章列表或历史计算记录。 *   年份：大写、大字号（如 `32px`）、加粗，下方带一根贯穿的 `1px` 细线。 *   月份：左侧固定宽度，字号 `20px`，颜色 `text-muted`。 *   文章项：     *   日期：左对齐，字号 `14px`，颜色 `text-muted`，宽度固定。     *   标题：字号 `16px`，颜色 `text-regular`。     *   Hover 状态：标题变为 `var(--color-accent)`，且该行如果有背景色则使用 `var(--bg-hover)`。  ## 6. 页面结构约束 (Page Anatomy)  基于之前的开发文档，所有工具页面必须严格遵守以下 DOM 结构与视觉呈现：  ```html <main>   <h1>变压器容量估算</h1> <!-- 24px, 黑色 -->   <p class="meta">数据更新于 2025-06-01 · 依据 12SDX101-2</p> <!-- 12px, 灰色 -->    <!-- 输入区，卡片式容器或直接平铺 -->   <form class="calc-form">       <!-- 输入控件 -->       <button class="btn-primary">计算</button>   </form>    <!-- 结果区，突出显示，无阴影，仅用边框和背景区分 -->   <div class="result-box"> <!-- 12px 圆角，次背景色 -->       <span class="result-value">1000 kVA</span> <!-- 蓝色强调 -->   </div>    <!-- 计算依据区，弱化显示 -->   <section class="basis">       <h2>计算依据</h2> <!-- 18px, 黑色 -->       <div class="doc-content"> <!-- 字体 14px, 灰色 -->           S = P × Kd / cosφ <br>           依据《12SDX101-2 图集》...       </div>   </section> </main> ```  ## 7. 移动端适配 (Responsive) *   表格在移动端（<768px）必须支持横向滚动，或转化为卡片形态。 *   隐藏侧边栏（若有）。 *   主按钮在移动端如果涉及强表单填写，可考虑固定在底部（`position: fixed; bottom: 0`，背景加 `1px` 上边框，无阴影）。  ## 8. 代码实现约束 (Implementation) *   **CSS 变量强制**：颜色、间距、圆角必须使用 CSS 变量（如 `var(--border-color)`, `var(--radius)`）。 *   **避免 CSS 框架**：不引入 Tailwind 或 Bootstrap，利用 Flexbox 和 Grid 手写 200 行左右的 `style.css` 即可覆盖全站。 *   **暗色模式实现**：纯 CSS 判断（`@media (prefers-color-scheme: dark)`），配合页面上的 `data-theme` 属性做手动强制切换。 *   **无 JS 生成 DOM 样式**：所有交互态（Hover, Focus）由 CSS 控制，JS 仅做数据加载与计算。
+alwaysApply: false
+enabled: true
+updatedAt: 2026-12-12T21:11:01.115+08:00
+provider: 
+---
+
+这套规范可以直接作为项目的前端开发约束。
+
+---
+
+# 低压配电工具站 · UI 设计规范 (UI Guidelines)
+
+## 1. 整体视觉基调 (Design Language)
+*   **风格定义**：极简、功能导向、无装饰主义（Anti-decorative）。
+*   **设计目标**：消除一切视觉噪音，让用户的注意力完全集中在数据、输入框和计算结果上。
+*   **参考对标**：类 `cat.codegin.top` 的暗色/亮色双模文档风格，但更偏向工具应用。
+*   **核心禁令**：
+    *   🚫 绝对禁止使用 Emoji 字符（如 🚀🔥✅）。
+    *   🚫 绝对禁止使用任何 `box-shadow`（阴影）。
+    *   🚫 绝对禁止使用任何 `linear-gradient` / `radial-gradient`（渐变）。
+    *   🚫 禁止使用花哨的动画（仅保留简单的 Hover 状态变色，过渡时间统一 `150ms ease`）。
+
+## 2. 色彩系统 (Color Tokens)
+主色调为**黑白灰**（保证信息最高对比度），**蓝色**作为唯一强调色（用于链接、选中状态、主要按钮、数据高亮）。
+
+### 2.1 亮色模式 (Light Mode)
+```css
+:root {
+  /* 背景 */
+  --bg-base: #ffffff;       /* 页面主背景 */
+  --bg-subtle: #f8f9fa;     /* 表格斑马纹、代码块、卡片背景 */
+  --bg-hover: #f1f3f5;      /* 列表、表格行悬浮态 */
+
+  /* 文本 (黑白灰) */
+  --text-primary: #000000;  /* 标题、主要数据 */
+  --text-regular: #333333;  /* 正文 */
+  --text-muted: #868e96;    /* 次要说明、单位、日期 */
+
+  /* 边框 */
+  --border-color: #e9ecef;  /* 分割线、表格边框、输入框边框 */
+
+  /* 强调色 (副色) */
+  --color-accent: #0052cc;       /* 品牌蓝，用于主按钮、链接、选中项 */
+  --color-accent-hover: #0043a8; /* 悬停加深 */
+  --color-accent-light: #e6f0ff; /* 极浅蓝，用于选中行的背景 */
+}
+```
+
+### 2.2 暗色模式 (Dark Mode) - *参考截图风格*
+```css
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 背景 */
+    --bg-base: #000000;
+    --bg-subtle: #111111;
+    --bg-hover: #1a1a1a;
+
+    /* 文本 */
+    --text-primary: #ffffff;
+    --text-regular: #cccccc;
+    --text-muted: #888888;
+
+    /* 边框 */
+    --border-color: #333333;
+
+    /* 强调色 */
+    --color-accent: #3399ff;
+    --color-accent-hover: #66b3ff;
+    --color-accent-light: #002244;
+  }
+}
+```
+
+## 3. 排版与字体 (Typography)
+*   **中文字体**：`system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`
+*   **英文字体/数字**：`"Inter", "Roboto", "Helvetica Neue", sans-serif`（数字对齐强烈建议使用等宽变体或 `font-variant-numeric: tabular-nums;` 以便在表格中对齐）。
+*   **字号规范**（建议以 `rem` 为主，这里以 `px` 示意）：
+    *   **H1 (页面主标题)**：24px / `font-weight: 600` / `line-height: 1.2`
+    *   **H2 (区块标题/计算依据)**：18px / `font-weight: 600` / 上下边距 24px
+    *   **Body (正文/输入框)**：14px 或 16px / `line-height: 1.6`
+    *   **Data (表格数据)**：14px / `font-weight: 500`
+    *   **Meta (辅助信息/单位/免责声明)**：12px / `color: var(--text-muted)`
+
+## 4. 布局与圆角 (Layout & Border Radius)
+*   **统一圆角**：全站所有圆角统一为 **`12px`**（包括但不限于：按钮、输入框、表格外边框、卡片容器、下拉菜单）。*注：小图标如复选框可适当降至 4px 或直接方形，但主体 UI 容器必须 12px。*
+*   **页面宽度**：
+    *   内容区最大宽度：`1200px`（适合参数大表格）。
+    *   计算工具及表单最大宽度：`720px`（适合阅读和单向操作）。
+    *   页面全局水平内边距：移动端 `16px`，PC 端 `24px`。
+*   **间距系统 (Spacing)**：以 `8px` 为基准。常用的间距有：`8px`, `16px`, `24px`, `32px`, `48px`。
+
+## 5. 核心组件规范 (Components)
+
+### 5.1 导航栏 (Header)
+*   无背景色，仅底部一根 `1px solid var(--border-color)` 细线。
+*   高度约 `64px`。
+*   左侧 Logo 文字（`font-weight: 600`），右侧导航链接（默认 `text-regular`，Hover 变为 `text-primary`）。
+*   **必须包含暗黑/亮色切换按钮**（使用 SVG 图标）。
+
+### 5.2 按钮 (Buttons)
+*   **主按钮 (Primary)**：
+    *   背景：`var(--color-accent)`，文字：纯白。
+    *   边框：无。
+    *   圆角：`12px`。
+    *   内边距：`10px 24px`。
+    *   Hover：背景变为 `var(--color-accent-hover)`。
+*   **次按钮/幽灵按钮 (Secondary/Ghost)**：
+    *   背景：透明，边框：`1px solid var(--border-color)`，文字：`var(--text-primary)`。
+    *   Hover：背景变为 `var(--bg-hover)`。
+
+### 5.3 输入框与表单 (Inputs & Forms)
+*   背景：`var(--bg-subtle)`。
+*   边框：`1px solid var(--border-color)`。
+*   圆角：`12px`。
+*   内边距：`10px 16px`。
+*   Focus 状态：边框变为 `var(--color-accent)`，**无发光阴影**（`outline: 1px solid var(--color-accent); outline-offset: -1px;`）。
+*   标签 (Label)：位于输入框上方，字号 12px，颜色 `var(--text-muted)`，与输入框间距 `8px`。
+
+### 5.4 表格 (Tables) - 参数库核心
+*   表格容器：边框 `1px solid var(--border-color)`，圆角 `12px`。
+*   表头 (`th`)：背景 `var(--bg-subtle)`，文字 `text-muted`，字号 12px，文字左对齐，底部实线 `1px solid var(--border-color)`。
+*   单元格 (`td`)：上下边框 `1px solid var(--border-color)`（最底下一行无底边框）。
+*   行 Hover：背景色变为 `var(--bg-hover)`。
+*   不设垂直边框（竖线），极简干净。
+*   数字列（如电流、分断能力）：**必须右对齐**。
+
+### 5.5 图标 (Icons)
+*   **格式**：统一使用 **SVG**（推荐使用 Feather Icons 或 Heroicons 的纯线条风格，`stroke-width: 1.5` 或 `2`）。
+*   **颜色**：继承父级文本颜色 (`currentColor`)。
+*   **尺寸**：导航栏 `20px`，按钮内部 `16px`，表格内操作列 `16px`。
+*   **禁止使用任何颜色的图标**（除非付费锁定标识需用蓝色或灰色）。
+
+### 5.6 列表与归档 (Archive List) - *对应您提供的截图*
+用于博客文章列表或历史计算记录。
+*   年份：大写、大字号（如 `32px`）、加粗，下方带一根贯穿的 `1px` 细线。
+*   月份：左侧固定宽度，字号 `20px`，颜色 `text-muted`。
+*   文章项：
+    *   日期：左对齐，字号 `14px`，颜色 `text-muted`，宽度固定。
+    *   标题：字号 `16px`，颜色 `text-regular`。
+    *   Hover 状态：标题变为 `var(--color-accent)`，且该行如果有背景色则使用 `var(--bg-hover)`。
+
+## 6. 页面结构约束 (Page Anatomy)
+
+基于之前的开发文档，所有工具页面必须严格遵守以下 DOM 结构与视觉呈现：
+
+```html
+<main>
+  <h1>变压器容量估算</h1> <!-- 24px, 黑色 -->
+  <p class="meta">数据更新于 2025-06-01 · 依据 12SDX101-2</p> <!-- 12px, 灰色 -->
+
+  <!-- 输入区，卡片式容器或直接平铺 -->
+  <form class="calc-form">
+      <!-- 输入控件 -->
+      <button class="btn-primary">计算</button>
+  </form>
+
+  <!-- 结果区，突出显示，无阴影，仅用边框和背景区分 -->
+  <div class="result-box"> <!-- 12px 圆角，次背景色 -->
+      <span class="result-value">1000 kVA</span> <!-- 蓝色强调 -->
+  </div>
+
+  <!-- 计算依据区，弱化显示 -->
+  <section class="basis">
+      <h2>计算依据</h2> <!-- 18px, 黑色 -->
+      <div class="doc-content"> <!-- 字体 14px, 灰色 -->
+          S = P × Kd / cosφ <br>
+          依据《12SDX101-2 图集》...
+      </div>
+  </section>
+</main>
+```
+
+## 7. 移动端适配 (Responsive)
+*   表格在移动端（<768px）必须支持横向滚动，或转化为卡片形态。
+*   隐藏侧边栏（若有）。
+*   主按钮在移动端如果涉及强表单填写，可考虑固定在底部（`position: fixed; bottom: 0`，背景加 `1px` 上边框，无阴影）。
+
+## 8. 代码实现约束 (Implementation)
+*   **CSS 变量强制**：颜色、间距、圆角必须使用 CSS 变量（如 `var(--border-color)`, `var(--radius)`）。
+*   **避免 CSS 框架**：不引入 Tailwind 或 Bootstrap，利用 Flexbox 和 Grid 手写 200 行左右的 `style.css` 即可覆盖全站。
+*   **暗色模式实现**：纯 CSS 判断（`@media (prefers-color-scheme: dark)`），配合页面上的 `data-theme` 属性做手动强制切换。
+*   **无 JS 生成 DOM 样式**：所有交互态（Hover, Focus）由 CSS 控制，JS 仅做数据加载与计算。

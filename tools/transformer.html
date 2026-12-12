@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>变压器容量估算（含国标依据）</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-tool">
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/">低压配电工具站</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/tools/cable-ampacity.html">电缆载流量</a>
+        <a href="/tools/breaker-check.html">断路器</a>
+        <a href="/tools/short-circuit.html">短路电流</a>
+        <button id="theme-toggle" class="icon-btn" type="button"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>变压器容量估算（含国标依据）</h1>
+    <p id="page-updated" class="meta"></p>
+
+    <form id="calc-form" class="calc-form">
+      <div class="field">
+        <label for="active-power">有功负荷 P（kW）</label>
+        <input id="active-power" type="number" min="0" step="1" value="100" required>
+      </div>
+      <div class="field">
+        <label for="demand-factor">需用系数 Kd</label>
+        <select id="demand-factor"></select>
+      </div>
+      <div class="field">
+        <label for="power-factor">功率因数 cosφ</label>
+        <select id="power-factor"></select>
+      </div>
+      <div class="form-actions">
+        <button class="btn-primary" type="submit">计算</button>
+      </div>
+    </form>
+
+    <section id="result" aria-live="polite">
+      <div class="result-box">
+        <span id="summary" class="result-value">正在加载数据</span>
+      </div>
+      <div class="table-scroll">
+        <table id="result-table"></table>
+      </div>
+    </section>
+
+    <section id="basis" class="basis">
+      <h2>计算依据</h2>
+      <div class="doc-content">
+        <p>公式：S = P × Kd / cosφ，计算结果向上取最近标准容量。</p>
+        <p>需用系数与功率因数取自 12SDX101-2 图集负荷计算章节；标准容量序列依据 GB/T 6451-2015 表1，均由 data/transformer_*.json 提供。</p>
+      </div>
+    </section>
+
+    <section id="notes" class="notes">
+      <h2>使用说明</h2>
+      <ol>
+        <li>输入有功负荷，选择负荷类型对应的需用系数与功率因数。</li>
+        <li>计算容量超过标准序列最大值时，结果会标记“超出序列”，需人工复核扩容方案。</li>
+        <li>需用系数为经验取值，实际项目应按负荷统计与同时系数确定。</li>
+      </ol>
+    </section>
+
+    <p class="disclaimer">结果仅供设计参考，最终选型以设备样本与现行规范为准。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span id="footer-meta">数据更新中</span>
+      <span>结果仅供设计参考，最终选型以设备样本与现行规范为准。</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/pages/transformer.js"></script>
+</body>
+</html>

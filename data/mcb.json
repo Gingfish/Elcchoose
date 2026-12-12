@@ -1,0 +1,58 @@
+{
+  "version": "2026-12-12",
+  "category": "微型断路器",
+  "source": "品牌样本：施耐德 iC65N 样本 2024 第12页；正泰 NXB-63 样本 第8页；德力西 DZ47-63 样本 第6页；ABB S250S 样本 第10页。示例数据，投产前逐项复核。",
+  "source_registry": [
+    { "brand": "施耐德", "doc": "iC65N 样本 2024", "page": 12 },
+    { "brand": "正泰", "doc": "NXB-63 样本", "page": 8 },
+    { "brand": "德力西", "doc": "DZ47-63 样本", "page": 6 },
+    { "brand": "ABB", "doc": "S250S 样本", "page": 10 }
+  ],
+  "fields": [
+    { "key": "brand", "label": "品牌", "type": "string", "unit": null },
+    { "key": "series", "label": "系列", "type": "string", "unit": null },
+    { "key": "model", "label": "型号", "type": "string", "unit": null },
+    { "key": "poles", "label": "极数", "type": "number", "unit": "P" },
+    { "key": "current", "label": "额定电流", "type": "number", "unit": "A" },
+    { "key": "breaking", "label": "分断能力", "type": "number", "unit": "kA" },
+    { "key": "trip", "label": "脱扣曲线", "type": "string", "unit": null },
+    { "key": "alt_group", "label": "替代组", "type": "string", "unit": null }
+  ],
+  "rows": [
+    { "brand": "施耐德", "series": "iC65N", "model": "iC65N 1P C1A", "poles": 1, "current": 1, "breaking": 6, "trip": "C", "alt_group": "G001" },
+    { "brand": "正泰", "series": "NXB-63", "model": "NXB-63 1P C1", "poles": 1, "current": 1, "breaking": 6, "trip": "C", "alt_group": "G001" },
+    { "brand": "德力西", "series": "DZ47-63", "model": "DZ47-63 1P C1", "poles": 1, "current": 1, "breaking": 6, "trip": "C", "alt_group": "G001" },
+    { "brand": "ABB", "series": "S250S", "model": "S250S 1P C1", "poles": 1, "current": 1, "breaking": 6, "trip": "C", "alt_group": "G001" },
+    { "brand": "施耐德", "series": "iC65N", "model": "iC65N 3P C16A", "poles": 3, "current": 16, "breaking": 6, "trip": "C", "alt_group": "G002" },
+    { "brand": "正泰", "series": "NXB-63", "model": "NXB-63 3P C16", "poles": 3, "current": 16, "breaking": 6, "trip": "C", "alt_group": "G002" },
+    { "brand": "德力西", "series": "DZ47-63", "model": "DZ47-63 3P C16", "poles": 3, "current": 16, "breaking": 6, "trip": "C", "alt_group": "G002" },
+    { "brand": "施耐德", "series": "iC65N", "model": "iC65N 1P D6A", "poles": 1, "current": 6, "breaking": 6, "trip": "D", "alt_group": "G003" },
+    { "brand": "正泰", "series": "NXB-63", "model": "NXB-63 1P D6", "poles": 1, "current": 6, "breaking": 6, "trip": "D", "alt_group": "G003" },
+    { "brand": "ABB", "series": "S250S", "model": "S250S 1P D6", "poles": 1, "current": 6, "breaking": 6, "trip": "D", "alt_group": "G003" },
+    { "brand": "正泰", "series": "NXB-63", "model": "NXB-63 2P C10", "poles": 2, "current": 10, "breaking": 6, "trip": "C", "alt_group": "" },
+    { "brand": "施耐德", "series": "iC65N", "model": "iC65N 2P C10A", "poles": 2, "current": 10, "breaking": 6, "trip": "C", "alt_group": "" }
+  ],
+  "alt_groups": {
+    "G001": {
+      "desc": "1P C1A 6kA 通用替代组",
+      "member_count": 4,
+      "paid": true,
+      "members_hash": "sha256:e66c87ac39d6c0770aeac9185facaae7a27b0eafc494a53a439adc41e77a6dd0",
+      "verified_by": "人工核对分断能力、C 型脱扣曲线与安装尺寸（电气设计组，2026-12-12）"
+    },
+    "G002": {
+      "desc": "3P C16A 6kA 通用替代组",
+      "member_count": 3,
+      "paid": true,
+      "members_hash": "sha256:a4f2eb25c15508e251ca8be1026518915151630049edbc2a36be31a0b5bfe725",
+      "verified_by": "人工核对分断能力、C 型脱扣曲线与安装尺寸（电气设计组，2026-12-12）"
+    },
+    "G003": {
+      "desc": "1P D6A 6kA 通用替代组",
+      "member_count": 3,
+      "paid": true,
+      "members_hash": "sha256:286ebd5a670d5819395996d686f3c0fe109b1759751e9e7aa6aa4c6559c64397",
+      "verified_by": "人工核对分断能力、D 型脱扣曲线与安装尺寸（电气设计组，2026-12-12）"
+    }
+  }
+}

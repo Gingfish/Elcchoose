@@ -1,0 +1,36 @@
+{
+  "version": "2026-12-12",
+  "category": "继电器",
+  "source": "品牌样本：施耐德 RXM 样本 2024 第22页；正泰 NXR 样本 第11页；欧姆龙 MY 样本 第5页。示例数据，投产前逐项复核。",
+  "source_registry": [
+    { "brand": "施耐德", "doc": "RXM 样本 2024", "page": 22 },
+    { "brand": "正泰", "doc": "NXR 样本", "page": 11 },
+    { "brand": "欧姆龙", "doc": "MY 样本", "page": 5 }
+  ],
+  "fields": [
+    { "key": "brand", "label": "品牌", "type": "string", "unit": null },
+    { "key": "series", "label": "系列", "type": "string", "unit": null },
+    { "key": "model", "label": "型号", "type": "string", "unit": null },
+    { "key": "contact_form", "label": "触点形式", "type": "string", "unit": null },
+    { "key": "coil_voltage", "label": "线圈电压", "type": "string", "unit": null },
+    { "key": "contact_current", "label": "触点容量", "type": "number", "unit": "A" },
+    { "key": "alt_group", "label": "替代组", "type": "string", "unit": null }
+  ],
+  "rows": [
+    { "brand": "施耐德", "series": "RXM", "model": "RXM2LB2BD", "contact_form": "2CO", "coil_voltage": "DC 24V", "contact_current": 12, "alt_group": "G201" },
+    { "brand": "正泰", "series": "NXR", "model": "NXR-2Z", "contact_form": "2CO", "coil_voltage": "DC 24V", "contact_current": 12, "alt_group": "G201" },
+    { "brand": "欧姆龙", "series": "MY", "model": "MY2NJ", "contact_form": "2CO", "coil_voltage": "DC 24V", "contact_current": 10, "alt_group": "G201" },
+    { "brand": "施耐德", "series": "RXM", "model": "RXM4LB2BD", "contact_form": "4CO", "coil_voltage": "DC 24V", "contact_current": 12, "alt_group": "" },
+    { "brand": "正泰", "series": "NXR", "model": "NXR-4Z", "contact_form": "4CO", "coil_voltage": "DC 24V", "contact_current": 12, "alt_group": "" },
+    { "brand": "欧姆龙", "series": "MY", "model": "MY4NJ", "contact_form": "4CO", "coil_voltage": "DC 24V", "contact_current": 10, "alt_group": "" }
+  ],
+  "alt_groups": {
+    "G201": {
+      "desc": "2CO DC24V 通用替代组",
+      "member_count": 3,
+      "paid": true,
+      "members_hash": "sha256:b20fe9786a6dc72495315d62c490bce6931c1031751773f0acc887befb2c75c6",
+      "verified_by": "人工核对触点形式、线圈电压与触点容量（电气设计组，2026-12-12）"
+    }
+  }
+}

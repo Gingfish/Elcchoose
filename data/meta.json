@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "source": "站点元数据，由 scripts/xlsx2json.mjs 与 scripts/validate.mjs 维护",
+  "site_version": "1.0.0",
+  "last_updated": "2026-12-12",
+  "data_files": {
+    "cable_ampacity.json": { "updated": "2026-12-12", "rows": 44 },
+    "transformer_coeff.json": { "updated": "2026-12-12", "rows": 6 },
+    "transformer_sizes.json": { "updated": "2026-12-12", "rows": 14 },
+    "transformer_impedance.json": { "updated": "2026-12-12", "rows": 14 },
+    "breaker_curve.json": { "updated": "2026-12-12", "rows": 3 },
+    "system_voltage.json": { "updated": "2026-12-12", "rows": 4 },
+    "mcb.json": { "updated": "2026-12-12", "rows": 12 },
+    "contactor.json": { "updated": "2026-12-12", "rows": 6 },
+    "relay.json": { "updated": "2026-12-12", "rows": 6 }
+  }
+}

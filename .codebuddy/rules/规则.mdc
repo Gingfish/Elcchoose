@@ -1,0 +1,58 @@
+---
+description: 第一部分：项目规则（Project Rules） 1.1 技术约束（硬性） 规则	说明 禁止引入数据库	不接 MySQL/PostgreSQL/MongoDB/SQLite。数据一律 JSON 文件。 禁止引入前端框架	不用 React/Vue/Next。原生 HTML + ES Module + 原生 DOM API。如需 DOM 辅助，只允许引入轻量工具函数，禁止整包 lodash。 禁止运行时依赖 CDN 脚本	不引 jQuery、Bootstrap 等第三方 CDN。CSS 手写，JS 手写。避免外部资源失效导致工具不可用。 禁止广告与追踪 SDK	不接广告联盟、不接重型分析。统计只用 Umami/Plausible 这类无 Cookie 轻量方案（可选）。 页面打开即可用	计算类工具首屏加载后无需任何点击即可输入/查询，不设注册墙、不弹窗。 付费墙只落在“批量/明细”层	单次查询永远免费。付费仅限：批量导出、替代组明细、历史记录同步。 1.2 数据规则 所有业务数据必须存于 /data/*.json，HTML/JS 中禁止硬编码业务数值（如载流量、系数、型号）。唯一例外是公式常数（如 √3），且需注释来源。  每个 JSON 文件必须包含 version、source 两个顶层字段。source 须写到可追溯的粒度（标准号+条款，或品牌样本文件名+页码）。  每个 JSON 文件必须配套一个 JSON Schema（/data/schema/xxx.schema.json），提交前校验。  替代组（alt_group）必须是人工核对，禁止用算法自动生成跨品牌映射。每条 alt_group 须有 verified_by 字段记录核对方式。  数据更新后必须同步更新 meta.json 中对应文件的 updated 日期与 rows 计数。  单位统一：电流 A、截面 mm²、容量 kVA、功率 kW、长度 m。JSON 中不写单位后缀，单位由 fields 元数据声明。  1.3 代码规则 所有页面共用 /js/loader.js 与 /js/ui.js，禁止每个页面各写一套 fetch 和渲染逻辑。  计算逻辑与 DOM 操作分离：公式放 /js/calc/*.js（纯函数，可单测），页面只负责取输入、调函数、渲染结果。  每个计算函数必须有 JSDoc 注释，注明输入单位、输出单位、引用的标准条款。  命名：JSON 字段用 snake_case，JS 变量/函数用 camelCase，CSS 类用 kebab-case。  禁止 innerHTML 拼接未转义的用户输入；所有表格渲染走统一的 createCell() 文本节点方式。  1.4 提交与发布规则 数据变更与代码变更分开提交：data: 更新mcb.json正泰NXB系列 / feat: 新增短路电流工具。  每次推送前本地跑：npm run validate（JSON Schema 校验）+ npm run build（静态检查）。  主分支部署到生产；数据更新走 PR，至少自己 review 一遍 diff（Git diff 就是数据审计记录）。  页脚自动读取 meta.json 显示“数据更新于 YYYY-MM-DD”，不得手写死日期。  1.5 内容与合规规则 每个计算工具页必须展示“计算依据”区块，引用具体标准条款号，禁止只写“依据国标”四个字。  工具页必须有免责声明：“结果仅供设计参考，最终选型以设备样本与现行规范为准。”  参数库页面必须标注数据来源品牌与样本版本，禁止来源不明的数据入库。  涉及付费的替代组，免费用户可见“该型号存在 N 个跨品牌替代组”，不可见成员明细。
+alwaysApply: false
+enabled: true
+updatedAt: 2026-12-12T21:06:21.628+08:00
+provider: 
+---
+
+第一部分：项目规则（Project Rules）
+1.1 技术约束（硬性）
+规则	说明
+禁止引入数据库	不接 MySQL/PostgreSQL/MongoDB/SQLite。数据一律 JSON 文件。
+禁止引入前端框架	不用 React/Vue/Next。原生 HTML + ES Module + 原生 DOM API。如需 DOM 辅助，只允许引入轻量工具函数，禁止整包 lodash。
+禁止运行时依赖 CDN 脚本	不引 jQuery、Bootstrap 等第三方 CDN。CSS 手写，JS 手写。避免外部资源失效导致工具不可用。
+禁止广告与追踪 SDK	不接广告联盟、不接重型分析。统计只用 Umami/Plausible 这类无 Cookie 轻量方案（可选）。
+页面打开即可用	计算类工具首屏加载后无需任何点击即可输入/查询，不设注册墙、不弹窗。
+付费墙只落在“批量/明细”层	单次查询永远免费。付费仅限：批量导出、替代组明细、历史记录同步。
+1.2 数据规则
+所有业务数据必须存于 /data/*.json，HTML/JS 中禁止硬编码业务数值（如载流量、系数、型号）。唯一例外是公式常数（如 √3），且需注释来源。
+
+每个 JSON 文件必须包含 version、source 两个顶层字段。source 须写到可追溯的粒度（标准号+条款，或品牌样本文件名+页码）。
+
+每个 JSON 文件必须配套一个 JSON Schema（/data/schema/xxx.schema.json），提交前校验。
+
+替代组（alt_group）必须是人工核对，禁止用算法自动生成跨品牌映射。每条 alt_group 须有 verified_by 字段记录核对方式。
+
+数据更新后必须同步更新 meta.json 中对应文件的 updated 日期与 rows 计数。
+
+单位统一：电流 A、截面 mm²、容量 kVA、功率 kW、长度 m。JSON 中不写单位后缀，单位由 fields 元数据声明。
+
+1.3 代码规则
+所有页面共用 /js/loader.js 与 /js/ui.js，禁止每个页面各写一套 fetch 和渲染逻辑。
+
+计算逻辑与 DOM 操作分离：公式放 /js/calc/*.js（纯函数，可单测），页面只负责取输入、调函数、渲染结果。
+
+每个计算函数必须有 JSDoc 注释，注明输入单位、输出单位、引用的标准条款。
+
+命名：JSON 字段用 snake_case，JS 变量/函数用 camelCase，CSS 类用 kebab-case。
+
+禁止 innerHTML 拼接未转义的用户输入；所有表格渲染走统一的 createCell() 文本节点方式。
+
+1.4 提交与发布规则
+数据变更与代码变更分开提交：data: 更新mcb.json正泰NXB系列 / feat: 新增短路电流工具。
+
+每次推送前本地跑：npm run validate（JSON Schema 校验）+ npm run build（静态检查）。
+
+主分支部署到生产；数据更新走 PR，至少自己 review 一遍 diff（Git diff 就是数据审计记录）。
+
+页脚自动读取 meta.json 显示“数据更新于 YYYY-MM-DD”，不得手写死日期。
+
+1.5 内容与合规规则
+每个计算工具页必须展示“计算依据”区块，引用具体标准条款号，禁止只写“依据国标”四个字。
+
+工具页必须有免责声明：“结果仅供设计参考，最终选型以设备样本与现行规范为准。”
+
+参数库页面必须标注数据来源品牌与样本版本，禁止来源不明的数据入库。
+
+涉及付费的替代组，免费用户可见“该型号存在 N 个跨品牌替代组”，不可见成员明细。
