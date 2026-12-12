@@ -1,6 +1,7 @@
 /** 统一数据加载：fetch、内存缓存、版本参数防缓存，以及页脚渲染。 */
 
 const cache = new Map();
+const DATA_BASE = new URL('../data/', import.meta.url).href;
 
 /**
  * 加载 JSON 数据文件（带缓存）。
@@ -9,7 +10,7 @@ const cache = new Map();
  */
 export async function loadData(name) {
   if (cache.has(name)) return cache.get(name);
-  const res = await fetch(`/data/${name}.json?v=${Date.now()}`);
+  const res = await fetch(`${DATA_BASE}${name}.json?v=${Date.now()}`);
   if (!res.ok) throw new Error(`加载 ${name}.json 失败: ${res.status}`);
   const json = await res.json();
   cache.set(name, json);

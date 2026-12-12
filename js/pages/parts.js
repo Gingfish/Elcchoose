@@ -1,6 +1,6 @@
-import { loadData, renderFooter, renderPageMeta, showError } from '/js/loader.js';
-import { renderTable, renderFilters, applyFilters, renderSourceRegistry, initThemeToggle } from '/js/ui.js';
-import { setupPaywall } from '/js/paywall.js';
+import { loadData, renderFooter, renderPageMeta, showError } from '../loader.js';
+import { renderTable, renderFilters, applyFilters, renderSourceRegistry, initThemeToggle } from '../ui.js';
+import { setupPaywall } from '../paywall.js';
 
 const partName = document.body.dataset.part;
 const sourceList = document.getElementById('source-list');

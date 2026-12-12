@@ -43,9 +43,11 @@ for (const file of htmlFiles) {
       if (!html.includes(marker)) errors.push(`${file}: 参数库页结构缺少 ${marker}`);
     }
   }
-  for (const match of html.matchAll(/(?:href|src)="(\/[^"]+)"/g)) {
-    const target = resolve(root, match[1].slice(1));
-    if (!existsSync(target)) errors.push(`${file}: 引用文件不存在 ${match[1]}`);
+  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const ref = match[1];
+    if (!ref || ref.startsWith('#') || /^[a-z]+:/i.test(ref)) continue;
+    const target = resolve(root, dirname(file), ref);
+    if (!existsSync(target)) errors.push(`${file}: 引用文件不存在 ${ref}`);
   }
 }
 

@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { verifyToken } from './jwt.js';
 
 const require = createRequire(import.meta.url);
-const PRIVATE_GROUPS = require('./private-groups.json');
+const PRIVATE_GROUPS = require('./_private-groups.json');
 
 /**
  * Vercel 风格 handler，本地 scripts/serve.mjs 通过适配器调用。

@@ -1,6 +1,6 @@
-import { loadData, renderFooter, renderPageMeta, showError } from '/js/loader.js';
-import { renderTable, fillSelect, initThemeToggle } from '/js/ui.js';
-import { estimateShortCircuit } from '/js/calc/shortcircuit.js';
+import { loadData, renderFooter, renderPageMeta, showError } from '../loader.js';
+import { renderTable, fillSelect, initThemeToggle } from '../ui.js';
+import { estimateShortCircuit } from '../calc/shortcircuit.js';
 
 const form = document.getElementById('calc-form');
 const summary = document.getElementById('summary');

@@ -1,6 +1,6 @@
-import { loadData, renderFooter, renderPageMeta, showError } from '/js/loader.js';
-import { renderTable, fillSelect, initThemeToggle } from '/js/ui.js';
-import { checkBreaker, describeTripZone } from '/js/calc/breaker.js';
+import { loadData, renderFooter, renderPageMeta, showError } from '../loader.js';
+import { renderTable, fillSelect, initThemeToggle } from '../ui.js';
+import { checkBreaker, describeTripZone } from '../calc/breaker.js';
 
 const form = document.getElementById('calc-form');
 const summary = document.getElementById('summary');

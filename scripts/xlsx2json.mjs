@@ -1,6 +1,6 @@
 /** Excel/CSV → 公开 JSON：字段映射、类型转换、替代组归并、meta 回填。
  * 用法：node scripts/xlsx2json.mjs data/raw/mcb.csv mcb --version 2026-12-12
- * 替代组跨品牌映射必须人工核对后写入 functions/private-groups.json，脚本只做归并，不自动生成映射。
+ * 替代组跨品牌映射必须人工核对后写入 functions/_private-groups.json，脚本只做归并，不自动生成映射。
  */
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -80,10 +80,10 @@ if (!inputArg || !nameArg) {
 }
 
 const publicPath = resolve(root, `data/${nameArg}.json`);
-const privatePath = resolve(root, 'functions/private-groups.json');
+const privatePath = resolve(root, 'functions/_private-groups.json');
 const metaPath = resolve(root, 'data/meta.json');
 if (!existsSync(publicPath)) throw new Error(`目标数据文件不存在: data/${nameArg}.json`);
-if (!existsSync(privatePath)) throw new Error('缺少 functions/private-groups.json');
+if (!existsSync(privatePath)) throw new Error('缺少 functions/_private-groups.json');
 
 const publicData = JSON.parse(readFileSync(publicPath, 'utf8'));
 const privateGroups = JSON.parse(readFileSync(privatePath, 'utf8'));
@@ -110,7 +110,7 @@ const usedGroups = [...new Set(rows.map((row) => row.alt_group).filter(Boolean))
 const altGroups = { ...(publicData.alt_groups ?? {}) };
 for (const group of usedGroups) {
   if (!privateGroups[group]) {
-    throw new Error(`替代组 ${group} 未在 functions/private-groups.json 中人工登记，拒绝自动生成跨品牌映射`);
+    throw new Error(`替代组 ${group} 未在 functions/_private-groups.json 中人工登记，拒绝自动生成跨品牌映射`);
   }
   const members = privateGroups[group].members;
   const metaEntry = altGroups[group];

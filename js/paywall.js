@@ -1,8 +1,8 @@
 /** 付费墙前端：授权码存 localStorage，验签后由云函数返回替代组明细。 */
 
-import { createIcon } from '/js/ui.js';
+import { createIcon } from './ui.js';
 
-const API_URL = '/api/alt-groups';
+const API_URL = new URL('../api/alt-groups', import.meta.url).href;
 const TOKEN_KEY = 'lv-toolbox-token';
 
 /**
@@ -32,6 +32,7 @@ export async function fetchMembers(group, token) {
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
   const res = await fetch(`${API_URL}?group=${encodeURIComponent(group)}`, { headers });
   if (res.status === 401) throw new Error('授权码无效或已过期');
+  if (res.status === 404) throw new Error('当前静态托管未启用授权接口');
   if (!res.ok) throw new Error(`请求失败：${res.status}`);
   const json = await res.json();
   if (json.error) throw new Error(json.error);

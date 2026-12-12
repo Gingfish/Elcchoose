@@ -81,7 +81,7 @@ node scripts/xlsx2json.mjs data/raw/mcb.csv mcb --version 2026-12-12
 ## 付费替代组
 
 - 公开 JSON 仅含 `member_count`、`members_hash`、`verified_by`，不含成员明文。
-- 完整成员存于 `functions/private-groups.json`（仅服务端，本地服务器禁止静态访问），云函数验签后返回，`Cache-Control: no-store`。
+- 完整成员存于 `functions/_private-groups.json`（下划线前缀，Jekyll 不会发布；本地服务器也禁止静态访问），云函数验签后返回，`Cache-Control: no-store`。
 - 本地签发授权码（无数据库、对称密钥签 JWT）：
 
 ```bash
@@ -92,7 +92,7 @@ JWT_SECRET=your-secret node scripts/sign-token.mjs '{"sub":"demo","plan":"pro"}'
 
 ## 部署
 
-静态托管（Vercel / Cloudflare Pages）根目录直接发布；`functions/alt-groups.js` 映射到 `/api/alt-groups`（Vercel 需将函数目录配置为 `functions` 或改写路由）。JSON 不设强缓存，`loader.js` 已带 `?v=` 时间戳。统计可选 Umami / Plausible，仅记录 PV。
+GitHub Pages 直接发布仓库，访问地址为 `https://<用户>.github.io/<仓库>/`：HTML/CSS/JS/JSON 全部使用相对路径，无需配置 `baseurl`；不要添加 `.nojekyll`，否则下划线开头的私有文件会被静态发布。GitHub Pages 只提供静态文件，没有云函数，付费明细接口不可用，前端会给出提示；如需开启付费链路，须另配后端并把 `js/paywall.js` 中的 `API_URL` 指向该服务。Vercel / Cloudflare Pages 可将 `functions/alt-groups.js` 映射为 `/api/alt-groups`。JSON 不设强缓存，`loader.js` 已带 `?v=` 时间戳。统计可选 Umami / Plausible，仅记录 PV。
 
 ## 免责声明
 

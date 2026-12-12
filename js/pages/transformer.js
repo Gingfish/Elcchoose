@@ -1,6 +1,6 @@
-import { loadData, renderFooter, renderPageMeta, showError } from '/js/loader.js';
-import { renderTable, fillSelect, initThemeToggle } from '/js/ui.js';
-import { estimateTransformer } from '/js/calc/transformer.js';
+import { loadData, renderFooter, renderPageMeta, showError } from '../loader.js';
+import { renderTable, fillSelect, initThemeToggle } from '../ui.js';
+import { estimateTransformer } from '../calc/transformer.js';
 
 const form = document.getElementById('calc-form');
 const summary = document.getElementById('summary');
